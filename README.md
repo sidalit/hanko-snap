@@ -14,7 +14,7 @@
 
 [Getting Started](#getting-started) · [Configure](#configure) · [Limitations](#limitations) · [Build](#build) · [Support](#support) · [License](#license)
 
-Unofficial snap packaging for the [Hanko](https://github.com/teamhanko/hanko) backend, an open-source alternative to Auth0 and Clerk with passkeys, passwords, passcodes, MFA and SSO.
+Unofficial snap packaging for [Hanko](https://github.com/teamhanko/hanko), an open-source authentication server and alternative to Auth0 and Clerk, with passkeys, passwords, passcodes, MFA and SSO.
 
 </div>
 
