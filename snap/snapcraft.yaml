@@ -1,6 +1,6 @@
 name: hanko
 base: core26
-version: '3.1.0'
+version: '3.2.2'
 title: Hanko
 icon: snap/gui/hanko.png
 summary: Passkey-first authentication server, an open-source Auth0 alternative
