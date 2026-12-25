@@ -5,43 +5,44 @@ title: Hanko
 icon: snap/gui/hanko.png
 summary: Passkey-first authentication server, an open-source Auth0 alternative
 description: |
-  Hanko is an authentication and user management server. It provides
-  passkeys, passwords, email passcodes, multi-factor authentication,
-  OAuth and SAML single sign-on, sessions and JWT issuing through a
-  public API, plus an admin API for user management. Pair it with the
-  Hanko Elements web components or your own frontend.
+  Hanko is an authentication and user management server. It provides passkeys,
+  passwords, email passcodes, multi-factor authentication, OAuth and SAML
+  single sign-on, sessions and JWT issuing through a public API, plus an admin
+  API for user management. Pair it with the Hanko Elements web components or
+  your own frontend.
 
-  Hanko stores its data in an external PostgreSQL, MySQL, MariaDB or
-  CockroachDB database; no database is bundled.
+  **Requirements**
 
-  **Examples**
+  Hanko needs an existing PostgreSQL, MySQL, MariaDB or CockroachDB database.
 
-     sudo hanko migrate up
-     sudo hanko serve all
-     sudo hanko user import users.json
-     sudo hanko config show
-     hanko version
+  **Getting started**
 
-  The commands read /var/snap/hanko/common/config.yaml, which holds the
-  generated encryption key and is readable by root only. Use --config to
-  pick another file.
+  The service is installed disabled. Point it at your database and start it:
 
-  **Background service**
-
-  The service is installed disabled. It applies database migrations and
-  runs the public API on 127.0.0.1:8000 and the admin API on
-  127.0.0.1:8001. Point it at a database and start it:
-
-     sudo snap set hanko database-url='postgres://hanko:secret@db.example.com:5432/hanko?sslmode=require'
+     sudo snap set hanko database-url='postgres://hanko:secret@localhost:5432/hanko?sslmode=disable'
      sudo snap start --enable hanko.daemon
 
+  It applies the database migrations, then serves the public API on
+  `http://127.0.0.1:8000` and the admin API on `http://127.0.0.1:8001`. To see
+  the active configuration or import users:
+
+     sudo hanko config show
+     sudo hanko user import users.json
+
+  **Settings**
+
   WebAuthn origins, CORS, SMTP and the other settings are in
-  /var/snap/hanko/common/config.yaml; restart the service after editing:
+  /var/snap/hanko/common/config.yaml. The file is readable by root only, while
+  snap settings are readable by every local user: to keep the database
+  password private, set the database there instead. After editing it, run:
 
      sudo snap restart hanko.daemon
 
-  The admin and optional multi-tenant management APIs have no authentication.
-  Keep them on localhost or behind an access-controlled proxy.
+  **Access**
+
+  Hanko needs no extra connection. The admin and optional multi-tenant
+  management APIs have no authentication: keep them on this machine or behind
+  an access-controlled proxy.
 license: AGPL-3.0-only
 grade: stable
 confinement: strict
